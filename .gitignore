@@ -1,0 +1,7 @@
+dados_orquestrados/
+history/
+storage/
+logs/
+schedules/
+.telemetry/
+.nux/
