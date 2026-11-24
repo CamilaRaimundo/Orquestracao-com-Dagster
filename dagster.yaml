@@ -1,0 +1,8 @@
+# Configuração da instância do Dagster. Usada apontando DAGSTER_HOME para esta
+# pasta (ver README).
+#
+# A telemetria vem ligada por padrão e manda dados de uso para fora da máquina.
+# Num projeto que pode orquestrar dado de cliente, nada sai sem decisão
+# explícita: fica desligada.
+telemetry:
+  enabled: false
