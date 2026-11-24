@@ -1,0 +1,86 @@
+# P9. Orquestração dos pipelines com Dagster
+
+Os pipelines do P1 (cobrança), P4 (warehouse dbt) e P5 (modelo de propensão)
+viram **assets** com dependência declarada, **checagens de qualidade que
+bloqueiam** o que vem depois, **frescor**, **retry** e **agenda diária**.
+
+> **Dados simulados**, os mesmos do P1, P4 e P5.
+
+## Por que este projeto existe
+
+Pipeline que só roda na mão não é pipeline de produção. As vagas pedem
+orquestração (Airflow, Dagster, Prefect) porque é ela que responde: quem roda o
+quê, em que ordem, o que acontece quando falha e como saber que o dado está
+velho. A escolha do Dagster está no [ADR 0001](docs/adr/0001-dagster-em-vez-de-airflow.md).
+
+## O grafo
+
+```mermaid
+flowchart LR
+    C[carteira_cobranca<br/>P1: bronze, silver, gold] --> M[modelo_propensao<br/>P5: treina sobre a gold do P1]
+    W[warehouse_ecommerce<br/>P4: dbt build]
+    C -. checagem bloqueante .-> R{rejeição<br/>até 5%?}
+    M -. checagem bloqueante .-> G{modelo supera<br/>a regra?}
+    W -. checagem de aviso .-> D{dbt sem aviso?}
+```
+
+O modelo treina **sobre a gold que o P1 acabou de gravar**, e não sobre uma base
+gerada à parte: a linhagem do painel até o modelo é real.
+
+## Como cada falha é tratada
+
+| Situação | O que acontece |
+| --- | --- |
+| Falha transitória (disco, banco ocupado) | retry: 2 tentativas, espera de 10 s crescendo exponencialmente |
+| Rejeição na silver acima de 5% | a checagem falha e **bloqueia** o treino do modelo |
+| Modelo não supera a regra da operação (IC 95% encosta no zero) | a checagem falha e bloqueia a promoção |
+| Aviso do dbt (pagamento menor que o pedido) | aparece como aviso, não bloqueia |
+| Carteira ou warehouse sem atualizar há 26 h | checagem de frescor falha (o "não rodou" do orquestrador) |
+
+As três etapas são **idempotentes**: rodar de novo reescreve o resultado
+inteiro, sem duplicar linha. É isso que torna o retry seguro.
+
+## Observabilidade
+
+Cada asset grava metadados no Dagster (linhas lidas, rejeitadas, taxa de
+rejeição, AUC, nós do dbt, hash do modelo) e, pelo módulo comum, as métricas de
+execução em `.prom` com o id no log (ver [observabilidade](../observabilidade/README.md)).
+
+## Como rodar
+
+```bash
+uv sync --all-packages --all-groups
+cd p9-orquestracao-dagster
+
+# instância local com telemetria desligada
+export DAGSTER_HOME="$PWD"
+export PORTFOLIO_DADOS_DIR="$PWD/dados_orquestrados"
+
+uv run dagster dev -m orquestracao.definicoes --host 127.0.0.1
+# painel em http://127.0.0.1:3000; materializar tudo ou um asset
+```
+
+## Como testar
+
+```bash
+uv run pytest p9-orquestracao-dagster
+```
+
+Os testes materializam os três assets de verdade, numa pasta temporária e com
+volume pequeno, e conferem: sucesso da execução, um evento por asset, as três
+checagens passando, o modelo treinado sobre a gold do P1, a checagem de
+rejeição reprovando 30% e as definições carregando com agenda e frescor.
+
+## Segurança
+
+- Telemetria do Dagster desligada em `dagster.yaml`.
+- O painel não tem autenticação: sobe só em `127.0.0.1`. Em produção, ficaria
+  atrás de proxy com SSO.
+- Pastas vêm de variável de ambiente; nenhum caminho absoluto no código.
+- Nenhum segredo: os assets não acessam serviço externo.
+
+## Limites
+
+- Roda num processo só (executor padrão). Em produção, executor em fila ou
+  Kubernetes, e banco Postgres para a instância.
+- A agenda depende do `dagster-daemon` ligado.
