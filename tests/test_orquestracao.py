@@ -8,6 +8,7 @@ import pytest
 from dagster import AssetKey, materialize
 
 from orquestracao.assets import (
+    Limites,
     Pastas,
     carteira_cobranca,
     dbt_sem_aviso,
@@ -39,7 +40,7 @@ def execucao(tmp_path_factory):
             modelo_supera_a_regra,
             dbt_sem_aviso,
         ],
-        resources={"pastas": Pastas(raiz=str(pasta))},
+        resources={"pastas": Pastas(raiz=str(pasta)), "limites": Limites()},
         run_config=CONFIG_PEQUENA,
     )
     return resultado, pasta
@@ -87,8 +88,9 @@ def test_rejeicao_acima_do_limite_reprova(tmp_path):
         json.dumps({"linhas_lidas": 100, "linhas_rejeitadas": 30, "motivos": {}}),
         encoding="utf-8",
     )
-    resultado = rejeicao_dentro_do_limite(Pastas(raiz=str(tmp_path)))
+    resultado = rejeicao_dentro_do_limite(Pastas(raiz=str(tmp_path)), Limites())
     assert not resultado.passed
+    assert resultado.metadata["limite"].value == 0.05
 
 
 def test_definicoes_carregam_com_agenda_e_frescor():
@@ -98,4 +100,9 @@ def test_definicoes_carregam_com_agenda_e_frescor():
     assert agenda_diaria.execution_timezone == "America/Sao_Paulo"
     checagens = {chave.name for chave in repositorio.asset_graph.asset_check_keys}
     assert {"rejeicao_dentro_do_limite", "modelo_supera_a_regra", "dbt_sem_aviso"} <= checagens
-    assert any("freshness" in nome for nome in checagens)
+    grafo = repositorio.asset_graph
+    for nome in ("carteira_cobranca", "warehouse_ecommerce"):
+        politica = grafo.get(AssetKey(nome)).freshness_policy
+        assert politica is not None
+        assert politica.deadline_cron == "0 8 * * *"
+        assert politica.timezone == "America/Sao_Paulo"

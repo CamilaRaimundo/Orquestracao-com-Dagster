@@ -31,7 +31,7 @@ Assets.
 | `@asset_check(blocking=True)` | confere o produto e, se falhar, impede o que vem depois | uma tarefa de validação antes da próxima |
 | `RetryPolicy` | repete a etapa em falha passageira, com espera crescente | `retries` e `retry_exponential_backoff` |
 | `ScheduleDefinition` | roda todo dia às 6h de Brasília | `schedule="0 6 * * *"` |
-| checagem de frescor | avisa se o asset não atualiza há 26 h | SLA ou sensor de frescor |
+| política de frescor | às 8h, avisa se o asset não atualizou desde as 6h | SLA ou sensor de frescor |
 | `ConfigurableResource` (`Pastas`) | dá a cada asset a pasta onde gravar, vinda de configuração | Connection ou Variable |
 
 ## Idempotência (pergunta certa de entrevista)

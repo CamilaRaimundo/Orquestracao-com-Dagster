@@ -20,6 +20,7 @@ automático da política abaixo.
 # falha ("ConfigCarteira cannot be resolved").
 
 import json
+from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,7 @@ from dagster import (
     Backoff,
     Config,
     ConfigurableResource,
+    FreshnessPolicy,
     MaterializeResult,
     MetadataValue,
     RetryPolicy,
@@ -55,6 +57,13 @@ from warehouse_dbt.executor import rodar as rodar_dbt
 # regra não. Duas tentativas com espera crescente, e depois falha de vez.
 RETRY = RetryPolicy(max_retries=2, delay=10, backoff=Backoff.EXPONENTIAL)
 LIMITE_DE_REJEICAO = 0.05
+# Às 8h de Brasília a fila do dia é montada; o dado precisa ter sido
+# atualizado depois das 6h, quando a agenda dispara. Duas horas cobrem a
+# execução e as tentativas do retry. Se não, o painel marca o asset como
+# atrasado (o "não rodou" do lado do orquestrador; o Prometheus tem o dele).
+FRESCOR = FreshnessPolicy.cron(
+    deadline_cron="0 8 * * *", lower_bound_delta=timedelta(hours=2), timezone="America/Sao_Paulo"
+)
 TABELAS_DA_GOLD_P5 = ("fato_acionamento", "fato_acordo", "fato_pagamento", "dim_contrato")
 
 
@@ -67,6 +76,14 @@ class Pastas(ConfigurableResource["Pastas"]):
         pasta = Path(self.raiz) / nome
         pasta.mkdir(parents=True, exist_ok=True)
         return pasta
+
+
+class Limites(ConfigurableResource["Limites"]):
+    """Limites de qualidade das checagens. Vêm de configuração para a operação
+    poder apertar ou afrouxar sem mudar código, e para o teste provar que a
+    checagem bloqueante segura o resto do grafo."""
+
+    rejeicao_maxima: float = LIMITE_DE_REJEICAO
 
 
 class ConfigCarteira(Config):
@@ -95,7 +112,12 @@ def ler_resumo(pasta: Path) -> dict[str, Any]:
     return dados
 
 
-@asset(group_name="cobranca", retry_policy=RETRY, kinds={"python", "parquet"})
+@asset(
+    group_name="cobranca",
+    retry_policy=RETRY,
+    kinds={"python", "parquet"},
+    freshness_policy=FRESCOR,
+)
 def carteira_cobranca(
     context: AssetExecutionContext, config: ConfigCarteira, pastas: Pastas
 ) -> MaterializeResult[None]:
@@ -128,15 +150,15 @@ def carteira_cobranca(
 
 
 @asset_check(asset=carteira_cobranca, blocking=True)
-def rejeicao_dentro_do_limite(pastas: Pastas) -> AssetCheckResult:
+def rejeicao_dentro_do_limite(pastas: Pastas, limites: Limites) -> AssetCheckResult:
     """Mais de 5% de rejeição quase sempre é origem que mudou. Bloqueia o modelo."""
     resumo = ler_resumo(pastas.de("p1"))
     taxa = resumo["linhas_rejeitadas"] / max(resumo["linhas_lidas"], 1)
     return AssetCheckResult(
-        passed=taxa <= LIMITE_DE_REJEICAO,
+        passed=taxa <= limites.rejeicao_maxima,
         severity=AssetCheckSeverity.ERROR,
-        metadata={"taxa_de_rejeicao": taxa, "limite": LIMITE_DE_REJEICAO},
-        description="rejeição na silver contra o limite de 5%",
+        metadata={"taxa_de_rejeicao": taxa, "limite": limites.rejeicao_maxima},
+        description="rejeição na silver contra o limite configurado",
     )
 
 
@@ -191,7 +213,12 @@ def modelo_supera_a_regra(pastas: Pastas) -> AssetCheckResult:
     )
 
 
-@asset(group_name="ecommerce", retry_policy=RETRY, kinds={"dbt", "duckdb"})
+@asset(
+    group_name="ecommerce",
+    retry_policy=RETRY,
+    kinds={"dbt", "duckdb"},
+    freshness_policy=FRESCOR,
+)
 def warehouse_ecommerce(
     context: AssetExecutionContext, config: ConfigWarehouse, pastas: Pastas
 ) -> MaterializeResult[None]:

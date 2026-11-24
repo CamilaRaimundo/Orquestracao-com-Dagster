@@ -1,26 +1,23 @@
 """Ponto de entrada do Dagster: `dagster dev -m orquestracao.definicoes`.
 
-Agenda diária às 6h de Brasília, antes de a operação montar a fila do dia, e
-checagem de frescor: se a carteira ou o warehouse passarem de 26 horas sem
-atualizar, o painel do Dagster mostra a falha (é o "não rodou" do lado do
-orquestrador, que complementa o alerta do Prometheus).
+Agenda diária às 6h de Brasília, antes de a operação montar a fila do dia.
+O frescor fica no próprio asset (`FRESCOR`, em assets.py): às 8h a carteira e
+o warehouse precisam ter sido atualizados desde as 6h.
 """
 
 from __future__ import annotations
 
 import os
-from datetime import timedelta
 
 from dagster import (
     AssetSelection,
     Definitions,
     ScheduleDefinition,
-    build_last_update_freshness_checks,
-    build_sensor_for_freshness_checks,
     define_asset_job,
 )
 
 from orquestracao.assets import (
+    Limites,
     Pastas,
     carteira_cobranca,
     dbt_sem_aviso,
@@ -43,18 +40,13 @@ agenda_diaria = ScheduleDefinition(
     execution_timezone=FUSO,
 )
 
-frescor = build_last_update_freshness_checks(
-    assets=[carteira_cobranca, warehouse_ecommerce],
-    lower_bound_delta=timedelta(hours=26),
-    timezone=FUSO,
-)
-sensor_de_frescor = build_sensor_for_freshness_checks(freshness_checks=frescor)
-
 defs = Definitions(
     assets=ASSETS,
-    asset_checks=[*CHECKS, *frescor],
+    asset_checks=CHECKS,
     jobs=[atualizacao_diaria],
     schedules=[agenda_diaria],
-    sensors=[sensor_de_frescor],
-    resources={"pastas": Pastas(raiz=os.environ.get("PORTFOLIO_DADOS_DIR", "dados_orquestrados"))},
+    resources={
+        "pastas": Pastas(raiz=os.environ.get("PORTFOLIO_DADOS_DIR", "dados_orquestrados")),
+        "limites": Limites(),
+    },
 )
