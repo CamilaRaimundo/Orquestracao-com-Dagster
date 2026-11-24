@@ -1,0 +1,46 @@
+{
+  "dados": "simulados (bases do P1 e do P3)",
+  "execucao_com_limite_zerado": {
+    "assets_produzidos": [
+      "carteira_cobranca",
+      "warehouse_ecommerce"
+    ],
+    "checagens": {
+      "dbt_sem_aviso": true,
+      "rejeicao_dentro_do_limite": false
+    },
+    "modelo_bloqueado": true,
+    "sucesso": false
+  },
+  "execucao_normal": {
+    "assets": {
+      "carteira_cobranca": {
+        "linhas_lidas": 225519,
+        "linhas_rejeitadas": 2150,
+        "taxa_de_rejeicao": 0.00953356479941823
+      },
+      "modelo_propensao": {
+        "auc_teste": 0.9314992306764264,
+        "ganho_sobre_a_regra_ic_baixo": 0.053372319199282175,
+        "modelo": "lightgbm",
+        "sha256": "15b9838fc4c4d0057188a3efa7cacd60b6580578c7e620ec34297dbe51a7e427"
+      },
+      "warehouse_ecommerce": {
+        "avisos": 0,
+        "nos_dbt": 92
+      }
+    },
+    "checagens": {
+      "dbt_sem_aviso": true,
+      "modelo_supera_a_regra": true,
+      "rejeicao_dentro_do_limite": true
+    },
+    "segundos": 50.2,
+    "sucesso": true
+  },
+  "projeto": "p9-orquestracao-dagster",
+  "volume": {
+    "contratos": 8000,
+    "pedidos": 20000
+  }
+}

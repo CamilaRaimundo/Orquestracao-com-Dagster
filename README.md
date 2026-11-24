@@ -35,10 +35,27 @@ gerada à parte: a linhagem do painel até o modelo é real.
 | Rejeição na silver acima de 5% | a checagem falha e **bloqueia** o treino do modelo |
 | Modelo não supera a regra da operação (IC 95% encosta no zero) | a checagem falha e bloqueia a promoção |
 | Aviso do dbt (pagamento menor que o pedido) | aparece como aviso, não bloqueia |
-| Carteira ou warehouse sem atualizar há 26 h | checagem de frescor falha (o "não rodou" do orquestrador) |
+| Às 8h, carteira ou warehouse sem atualizar desde as 6h | política de frescor marca o asset como atrasado (o "não rodou" do orquestrador) |
 
 As três etapas são **idempotentes**: rodar de novo reescreve o resultado
 inteiro, sem duplicar linha. É isso que torna o retry seguro.
+
+O limite de rejeição vem do recurso `Limites` (padrão 5%), e não de constante
+no código: a operação aperta ou afrouxa sem deploy.
+
+## O que foi medido
+
+`python -m orquestracao medir` roda o grafo inteiro duas vezes, com 8.000
+contratos e 20.000 pedidos, e grava `resultados/resultados.json`:
+
+| Execução | Resultado |
+| --- | --- |
+| Normal | os três assets produzidos e as três checagens passando; 225.519 linhas lidas, 2.150 rejeitadas (0,95%), LightGBM com AUC 0,931, 92 nós do dbt sem aviso |
+| Limite de rejeição zerado | a checagem de rejeição reprova, **o modelo não roda** e a checagem dele nem é avaliada; o warehouse, que é ramo independente, segue e fica pronto |
+
+A segunda linha é a prova de que "bloqueante" funciona: sem ela, seria só uma
+palavra no código. O Dagster imprime o erro da checagem reprovada nessa
+execução; é o esperado.
 
 ## Observabilidade
 
@@ -58,6 +75,9 @@ export PORTFOLIO_DADOS_DIR="$PWD/dados_orquestrados"
 
 uv run dagster dev -m orquestracao.definicoes --host 127.0.0.1
 # painel em http://127.0.0.1:3000; materializar tudo ou um asset
+
+# ou, sem painel: as duas execuções medidas
+uv run python -m orquestracao medir
 ```
 
 ## Como testar
@@ -66,10 +86,11 @@ uv run dagster dev -m orquestracao.definicoes --host 127.0.0.1
 uv run pytest p9-orquestracao-dagster
 ```
 
-Os testes materializam os três assets de verdade, numa pasta temporária e com
-volume pequeno, e conferem: sucesso da execução, um evento por asset, as três
-checagens passando, o modelo treinado sobre a gold do P1, a checagem de
-rejeição reprovando 30% e as definições carregando com agenda e frescor.
+Onze testes. Eles materializam os três assets de verdade, numa pasta temporária
+e com volume pequeno, e conferem: sucesso da execução, um evento por asset, as
+três checagens passando, o modelo treinado sobre a gold do P1, a checagem de
+rejeição reprovando 30%, as definições carregando com agenda e frescor, e a
+execução com limite zerado bloqueando o modelo sem parar o warehouse.
 
 ## Segurança
 

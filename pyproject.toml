@@ -17,6 +17,8 @@ dependencies = [
     "propensao-pagamento",
     "dagster>=1.9",
     "pandas>=2.2",
+    "typer>=0.15",
+    "rich>=13.9",
 ]
 
 [dependency-groups]
