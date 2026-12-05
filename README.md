@@ -1,14 +1,14 @@
-# P9. Orquestração dos pipelines com Dagster
+# Orquestração com Dagster
 
-[![CI](https://github.com/CamilaRaimundo/p9-orquestracao-dagster/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CamilaRaimundo/p9-orquestracao-dagster/actions/workflows/ci.yml)
+[![CI](https://github.com/CamilaRaimundo/Orquestracao-com-Dagster/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CamilaRaimundo/Orquestracao-com-Dagster/actions/workflows/ci.yml)
 
-Parte do [portfólio de BI e ciência de dados](https://github.com/CamilaRaimundo/portfolio-dados) de Camila Pereira Raimundo. Site do projeto: [camila-raimundo-p9.vercel.app](https://camila-raimundo-p9.vercel.app).
+Parte do [Portfólio de Ciência de Dados](https://github.com/CamilaRaimundo/Portfolio-Ciencia-de-Dados) de Camila Pereira Raimundo. Site do projeto: [orquestracao-com-dagster.vercel.app](https://orquestracao-com-dagster.vercel.app).
 
-Os pipelines do P1 (cobrança), P4 (warehouse dbt) e P5 (modelo de propensão)
+Os pipelines do MIS de Recuperação de Crédito (cobrança), Analytics Engineering (warehouse dbt) e Propensão a Pagamento (modelo de propensão)
 viram **assets** com dependência declarada, **checagens de qualidade que
 bloqueiam** o que vem depois, **frescor**, **retry** e **agenda diária**.
 
-> **Dados simulados**, os mesmos do P1, P4 e P5.
+> **Dados simulados**, os mesmos do MIS de Recuperação de Crédito, Analytics Engineering e Propensão a Pagamento.
 
 ## Por que este projeto existe
 
@@ -21,14 +21,14 @@ velho. A escolha do Dagster está no [ADR 0001](docs/adr/0001-dagster-em-vez-de-
 
 ```mermaid
 flowchart LR
-    C[carteira_cobranca<br/>P1: bronze, silver, gold] --> M[modelo_propensao<br/>P5: treina sobre a gold do P1]
-    W[warehouse_ecommerce<br/>P4: dbt build]
+    C[carteira_cobranca<br/>MIS de Recuperação de Crédito: bronze, silver, gold] --> M[modelo_propensao<br/>Propensão a Pagamento: treina sobre a gold do MIS de Recuperação de Crédito]
+    W[warehouse_ecommerce<br/>Analytics Engineering: dbt build]
     C -. checagem bloqueante .-> R{rejeição<br/>até 5%?}
     M -. checagem bloqueante .-> G{modelo supera<br/>a regra?}
     W -. checagem de aviso .-> D{dbt sem aviso?}
 ```
 
-O modelo treina **sobre a gold que o P1 acabou de gravar**, e não sobre uma base
+O modelo treina **sobre a gold que o MIS de Recuperação de Crédito acabou de gravar**, e não sobre uma base
 gerada à parte: a linhagem do painel até o modelo é real.
 
 ## Como cada falha é tratada
@@ -65,7 +65,7 @@ execução; é o esperado.
 
 Cada asset grava metadados no Dagster (linhas lidas, rejeitadas, taxa de
 rejeição, AUC, nós do dbt, hash do modelo) e, pelo módulo comum, as métricas de
-execução em `.prom` com o id no log (ver [observabilidade](https://github.com/CamilaRaimundo/portfolio-dados/blob/main/observabilidade/README.md)).
+execução em `.prom` com o id no log (ver [observabilidade](https://github.com/CamilaRaimundo/Portfolio-Ciencia-de-Dados/blob/main/observabilidade/README.md)).
 
 ## Como rodar
 
@@ -91,7 +91,7 @@ uv run pytest
 
 Onze testes. Eles materializam os três assets de verdade, numa pasta temporária
 e com volume pequeno, e conferem: sucesso da execução, um evento por asset, as
-três checagens passando, o modelo treinado sobre a gold do P1, a checagem de
+três checagens passando, o modelo treinado sobre a gold do MIS de Recuperação de Crédito, a checagem de
 rejeição reprovando 30%, as definições carregando com agenda e frescor, e a
 execução com limite zerado bloqueando o modelo sem parar o warehouse.
 

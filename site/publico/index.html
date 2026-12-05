@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>P9. Orquestração dos pipelines com Dagster | Camila Pereira Raimundo</title>
-<meta name="description" content="Orquestração dos pipelines com Dagster: Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?">
+<title>Orquestração com Dagster | Camila Pereira Raimundo</title>
+<meta name="description" content="Orquestração com Dagster: Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?">
 <link rel="preload" href="fontes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -15,28 +15,27 @@
 <a class="pular" href="#conteudo">Pular para o projeto</a>
 <header class="topo">
   <div class="faixa">
-    <p class="subtitulo">Portfólio de BI e ciência de dados, trilha de BI</p>
-    <h1>P9. Orquestração dos pipelines com Dagster</h1>
+    <p class="subtitulo">Portfólio de Ciência de Dados, análise e engenharia de dados</p>
+    <h1>Orquestração com Dagster</h1>
     <p class="apresentacao">Projeto de Camila Pereira Raimundo. O gráfico e os números abaixo são gerados do resultado que o próprio projeto gravou ao rodar, sem número digitado à mão.</p>
-    <p class="acoes"><a class="botao" href="https://github.com/CamilaRaimundo/p9-orquestracao-dagster">Ver o código no GitHub</a> <a class="link" href="https://camila-raimundo.vercel.app">Todos os projetos</a> <a class="link" href="https://www.linkedin.com/in/camila-pereira-raimundo">LinkedIn</a></p>
+    <p class="acoes"><a class="botao" href="https://github.com/CamilaRaimundo/Orquestracao-com-Dagster">Ver o código no GitHub</a> <a class="link" href="https://camila-raimundo.vercel.app">Todos os projetos</a> <a class="link" href="https://www.linkedin.com/in/camila-pereira-raimundo">LinkedIn</a></p>
   </div>
 </header>
 <main id="conteudo">
   <section class="faixa" aria-label="Projeto">
     
-<article class="projeto" id="p9" aria-labelledby="titulo-p9">
+<article class="projeto" id="orquestracao-com-dagster" aria-labelledby="titulo-orquestracao-com-dagster">
   <div class="projeto-texto">
-    <p class="codigo">P9</p>
-    <h3 id="titulo-p9">Orquestração dos pipelines com Dagster</h3>
+    <h3 id="titulo-orquestracao-com-dagster">Orquestração com Dagster</h3>
     <p class="pergunta">Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?</p>
-    <p><span class="selo">Dados simulados</span> <span class="fonte">Bases do P1 e do P3, os mesmos pipelines do P1, P4 e P5</span></p>
+    <p><span class="selo">Dados simulados</span> <span class="fonte">Os mesmos pipelines do MIS de Recuperação de Crédito, do Analytics Engineering e da Propensão a Pagamento</span></p>
     <dl class="numeros"><div class="numero"><dt>225.519</dt><dd>linhas lidas na carteira por execução</dd></div><div class="numero"><dt>1,0%</dt><dd>rejeitadas, contra o limite de 5%</dd></div><div class="numero"><dt>92</dt><dd>nós do dbt construídos e testados sem aviso</dd></div></dl>
     <p class="achado">Com o limite de rejeição zerado, a checagem reprova e o modelo não roda; o warehouse, que não depende da carteira, segue.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>Dagster</li><li>asset check</li><li>FreshnessPolicy</li><li>RetryPolicy</li><li>dbt</li></ul>
-    <p class="acoes"><a class="link" href="https://github.com/CamilaRaimundo/p9-orquestracao-dagster">Código do P9 no GitHub</a></p>
+    <p class="acoes"><a class="link" href="https://github.com/CamilaRaimundo/Orquestracao-com-Dagster">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 204" role="img" aria-label="Assets produzidos com o limite de rejeição zerado, P9"><title>Assets produzidos com o limite de rejeição zerado, P9</title><desc>Barras dos três assets na execução com a checagem reprovando: carteira e warehouse produzidos, modelo bloqueado.</desc><rect class="folha" x="0" y="0" width="560" height="204" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Carteira (P1)</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">produzido</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Modelo (P5)</text><rect class="barra destaque" x="16" y="90" width="1.0" height="16"/><text class="valor" x="25.0" y="104.0" text-anchor="start">bloqueado pela checagem</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Warehouse (P4)</text><rect class="barra" x="16" y="142" width="408.0" height="16"/><text class="valor" x="432.0" y="156.0" text-anchor="start">produzido</text><text class="anotacao" x="16.0" y="194.0" text-anchor="start">na execução normal, os três; modelo com AUC 0,931</text></svg>
+    <svg class="grafico" viewBox="0 0 560 204" role="img" aria-label="Assets produzidos com o limite de rejeição zerado"><title>Assets produzidos com o limite de rejeição zerado</title><desc>Barras dos três assets na execução com a checagem reprovando: carteira e warehouse produzidos, modelo bloqueado.</desc><rect class="folha" x="0" y="0" width="560" height="204" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Carteira de cobrança</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">produzido</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Modelo de propensão</text><rect class="barra destaque" x="16" y="90" width="1.0" height="16"/><text class="valor" x="25.0" y="104.0" text-anchor="start">bloqueado pela checagem</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Warehouse do e-commerce</text><rect class="barra" x="16" y="142" width="408.0" height="16"/><text class="valor" x="432.0" y="156.0" text-anchor="start">produzido</text><text class="anotacao" x="16.0" y="194.0" text-anchor="start">na execução normal, os três; modelo com AUC 0,931</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">dbt_sem_aviso</th><td>passou</td></tr><tr><th scope="row">modelo_supera_a_regra</th><td>passou</td></tr><tr><th scope="row">rejeicao_dentro_do_limite</th><td>passou</td></tr><tr><th scope="row">modelo com limite zerado</th><td>não rodou</td></tr></tbody></table></div>
