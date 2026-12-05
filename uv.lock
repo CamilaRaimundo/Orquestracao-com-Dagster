@@ -1207,7 +1207,7 @@ wheels = [
 [[package]]
 name = "mis-credito"
 version = "1.0.0"
-source = { git = "https://github.com/CamilaRaimundo/p1-mis-recuperacao-credito?tag=v1.0.0#051b3d1f4a67a16cc402ce8b21a913fc954fc2de" }
+source = { git = "https://github.com/CamilaRaimundo/MIS-Recuperacao-de-Credito?tag=v1.0.1#54f703f3fbe8ff396c2d3bab4ba8d36507166007" }
 dependencies = [
     { name = "duckdb" },
     { name = "faker" },
@@ -1542,13 +1542,13 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "dagster", specifier = ">=1.9" },
-    { name = "mis-credito", git = "https://github.com/CamilaRaimundo/p1-mis-recuperacao-credito?tag=v1.0.0" },
+    { name = "mis-credito", git = "https://github.com/CamilaRaimundo/MIS-Recuperacao-de-Credito?tag=v1.0.1" },
     { name = "pandas", specifier = ">=2.2" },
-    { name = "propensao-pagamento", git = "https://github.com/CamilaRaimundo/p5-propensao-pagamento?tag=v1.0.0" },
+    { name = "propensao-pagamento", git = "https://github.com/CamilaRaimundo/Propensao-a-Pagamento?tag=v1.0.1" },
     { name = "rich", specifier = ">=13.9" },
-    { name = "shared", git = "https://github.com/CamilaRaimundo/biblioteca-comum?tag=v1.0.0" },
+    { name = "shared", git = "https://github.com/CamilaRaimundo/Biblioteca-Comum?tag=v1.0.0" },
     { name = "typer", specifier = ">=0.15" },
-    { name = "warehouse-dbt", git = "https://github.com/CamilaRaimundo/p4-analytics-engineering-dbt?tag=v1.0.0" },
+    { name = "warehouse-dbt", git = "https://github.com/CamilaRaimundo/Analytics-Engineering-dbt?tag=v1.0.1" },
 ]
 
 [package.metadata.requires-dev]
@@ -1723,7 +1723,7 @@ wheels = [
 [[package]]
 name = "propensao-pagamento"
 version = "1.0.0"
-source = { git = "https://github.com/CamilaRaimundo/p5-propensao-pagamento?tag=v1.0.0#bc3133b8d3aa1794f28983b7cd4602ca66d099d3" }
+source = { git = "https://github.com/CamilaRaimundo/Propensao-a-Pagamento?tag=v1.0.1#54c2490962868309b2ce9ab98dc62819e324377b" }
 dependencies = [
     { name = "alembic" },
     { name = "fastapi" },
@@ -2256,7 +2256,7 @@ wheels = [
 [[package]]
 name = "shared"
 version = "1.0.0"
-source = { git = "https://github.com/CamilaRaimundo/biblioteca-comum?tag=v1.0.0#2683488188cae5d41132a1043bf626acc7d47aef" }
+source = { git = "https://github.com/CamilaRaimundo/Biblioteca-Comum?tag=v1.0.0#2683488188cae5d41132a1043bf626acc7d47aef" }
 dependencies = [
     { name = "duckdb" },
     { name = "faker" },
@@ -2322,7 +2322,7 @@ wheels = [
 [[package]]
 name = "sql-ecommerce"
 version = "1.0.0"
-source = { git = "https://github.com/CamilaRaimundo/p3-sql-analitico-ecommerce?tag=v1.0.0#5e01d87b4203aeaeaa1ec32be5818e5fdde3c55e" }
+source = { git = "https://github.com/CamilaRaimundo/SQL-Analitico-Ecommerce?tag=v1.0.1#ef08274eb8372376e415a125767b53df9c63e3a8" }
 dependencies = [
     { name = "duckdb" },
     { name = "pandas" },
@@ -2633,7 +2633,7 @@ wheels = [
 [[package]]
 name = "warehouse-dbt"
 version = "1.0.0"
-source = { git = "https://github.com/CamilaRaimundo/p4-analytics-engineering-dbt?tag=v1.0.0#eaf010a1daa55631ca83e1d174f15f88a436452c" }
+source = { git = "https://github.com/CamilaRaimundo/Analytics-Engineering-dbt?tag=v1.0.1#b6615b0b93481efe79078db7f8e0742fa55d4e71" }
 dependencies = [
     { name = "dbt-core" },
     { name = "dbt-duckdb" },
