@@ -73,3 +73,7 @@ logs/
 schedules/
 .telemetry/
 .nux/
+
+# Vercel: vínculo local da CLI e variáveis que ela baixa. Nunca vão para o Git.
+.vercel/
+.env*.local
