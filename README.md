@@ -1,5 +1,9 @@
 # P9. Orquestração dos pipelines com Dagster
 
+[![CI](https://github.com/CamilaRaimundo/p9-orquestracao-dagster/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CamilaRaimundo/p9-orquestracao-dagster/actions/workflows/ci.yml)
+
+Parte do [portfólio de BI e ciência de dados](https://github.com/CamilaRaimundo/portfolio-dados) de Camila Pereira Raimundo. Site do projeto: [camila-raimundo-p9.vercel.app](https://camila-raimundo-p9.vercel.app).
+
 Os pipelines do P1 (cobrança), P4 (warehouse dbt) e P5 (modelo de propensão)
 viram **assets** com dependência declarada, **checagens de qualidade que
 bloqueiam** o que vem depois, **frescor**, **retry** e **agenda diária**.
@@ -61,13 +65,12 @@ execução; é o esperado.
 
 Cada asset grava metadados no Dagster (linhas lidas, rejeitadas, taxa de
 rejeição, AUC, nós do dbt, hash do modelo) e, pelo módulo comum, as métricas de
-execução em `.prom` com o id no log (ver [observabilidade](../observabilidade/README.md)).
+execução em `.prom` com o id no log (ver [observabilidade](https://github.com/CamilaRaimundo/portfolio-dados/blob/main/observabilidade/README.md)).
 
 ## Como rodar
 
 ```bash
-uv sync --all-packages --all-groups
-cd p9-orquestracao-dagster
+uv sync --all-groups
 
 # instância local com telemetria desligada
 export DAGSTER_HOME="$PWD"
@@ -83,7 +86,7 @@ uv run python -m orquestracao medir
 ## Como testar
 
 ```bash
-uv run pytest p9-orquestracao-dagster
+uv run pytest
 ```
 
 Onze testes. Eles materializam os três assets de verdade, numa pasta temporária
