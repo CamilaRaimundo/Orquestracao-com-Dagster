@@ -1,4 +1,4 @@
-# Guia de estudo do P9
+# Guia de estudo da Orquestração com Dagster
 
 Orquestração é a parte que costuma separar quem fez curso de quem já colocou
 pipeline em produção. Este guia explica o que é cada peça e como falar dela.

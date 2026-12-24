@@ -1,5 +1,5 @@
 {
-  "dados": "simulados (bases do P1 e do P3)",
+  "dados": "simulados (bases do MIS de Recuperação de Crédito e do SQL Analítico)",
   "execucao_com_limite_zerado": {
     "assets_produzidos": [
       "carteira_cobranca",
@@ -38,7 +38,7 @@
     "segundos": 50.2,
     "sucesso": true
   },
-  "projeto": "p9-orquestracao-dagster",
+  "projeto": "Orquestracao-com-Dagster",
   "volume": {
     "contratos": 8000,
     "pedidos": 20000

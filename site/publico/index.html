@@ -5,47 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
 <title>Orquestração com Dagster | Camila Pereira Raimundo</title>
-<meta name="description" content="Orquestração com Dagster: Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?">
-<link rel="preload" href="fontes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<meta name="description" content="Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?">
+<meta name="author" content="Camila Pereira Raimundo">
+<link rel="canonical" href="https://orquestracao-com-dagster.vercel.app">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Camila Pereira Raimundo">
+<meta property="og:title" content="Orquestração com Dagster | Camila Pereira Raimundo">
+<meta property="og:description" content="Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?">
+<meta property="og:url" content="https://orquestracao-com-dagster.vercel.app">
+<meta property="og:image" content="https://orquestracao-com-dagster.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fontes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilo.css">
 </head>
 <body>
 <svg class="definicoes" aria-hidden="true" focusable="false" width="0" height="0"><defs><pattern id="mm-fino" width="4" height="4" patternUnits="userSpaceOnUse"><path class="grade-fina" d="M4 0H0V4"/></pattern><pattern id="mm" width="20" height="20" patternUnits="userSpaceOnUse"><rect class="papel" width="20" height="20"/><rect width="20" height="20" fill="url(#mm-fino)"/><path class="grade-grossa" d="M20 0H0V20"/></pattern></defs></svg>
-<a class="pular" href="#conteudo">Pular para o projeto</a>
+<a class="pular" href="#conteudo">Pular para o resultado</a>
 <header class="topo">
   <div class="faixa">
-    <p class="subtitulo">Portfólio de Ciência de Dados, análise e engenharia de dados</p>
+    <p class="subtitulo"><a href="https://camila-raimundo.vercel.app">Camila Pereira Raimundo, Cientista de Dados</a></p>
     <h1>Orquestração com Dagster</h1>
-    <p class="apresentacao">Projeto de Camila Pereira Raimundo. O gráfico e os números abaixo são gerados do resultado que o próprio projeto gravou ao rodar, sem número digitado à mão.</p>
-    <p class="acoes"><a class="botao" href="https://github.com/CamilaRaimundo/Orquestracao-com-Dagster">Ver o código no GitHub</a> <a class="link" href="https://camila-raimundo.vercel.app">Todos os projetos</a> <a class="link" href="https://www.linkedin.com/in/camila-pereira-raimundo">LinkedIn</a></p>
+    <p class="pergunta">Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?</p>
+    <p class="origem"><span class="selo">Dados simulados</span> <span class="fonte">Os mesmos pipelines do MIS de Recuperação de Crédito, do Analytics Engineering e da Propensão a Pagamento</span></p>
+    <p class="acoes"><a class="botao" href="https://github.com/CamilaRaimundo/Orquestracao-com-Dagster">Ver o código no GitHub</a> <a class="link" href="https://camila-raimundo.vercel.app">Todos os projetos</a></p>
   </div>
 </header>
 <main id="conteudo">
-  <section class="faixa" aria-label="Projeto">
-    
-<article class="projeto" id="orquestracao-com-dagster" aria-labelledby="titulo-orquestracao-com-dagster">
-  <div class="projeto-texto">
-    <h3 id="titulo-orquestracao-com-dagster">Orquestração com Dagster</h3>
-    <p class="pergunta">Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?</p>
-    <p><span class="selo">Dados simulados</span> <span class="fonte">Os mesmos pipelines do MIS de Recuperação de Crédito, do Analytics Engineering e da Propensão a Pagamento</span></p>
-    <dl class="numeros"><div class="numero"><dt>225.519</dt><dd>linhas lidas na carteira por execução</dd></div><div class="numero"><dt>1,0%</dt><dd>rejeitadas, contra o limite de 5%</dd></div><div class="numero"><dt>92</dt><dd>nós do dbt construídos e testados sem aviso</dd></div></dl>
-    <p class="achado">Com o limite de rejeição zerado, a checagem reprova e o modelo não roda; o warehouse, que não depende da carteira, segue.</p>
-    <ul class="ferramentas" aria-label="Ferramentas"><li>Dagster</li><li>asset check</li><li>FreshnessPolicy</li><li>RetryPolicy</li><li>dbt</li></ul>
-    <p class="acoes"><a class="link" href="https://github.com/CamilaRaimundo/Orquestracao-com-Dagster">Código no GitHub</a></p>
-  </div>
-  <figure class="projeto-grafico">
+  <section class="faixa resultado" aria-labelledby="titulo-resultado">
+    <div class="projeto-texto">
+      <h2 id="titulo-resultado">Resultado</h2>
+      <dl class="numeros"><div class="numero"><dt>225.519</dt><dd>linhas lidas na carteira por execução</dd></div><div class="numero"><dt>1,0%</dt><dd>rejeitadas, contra o limite de 5%</dd></div><div class="numero"><dt>92</dt><dd>nós do dbt construídos e testados sem aviso</dd></div></dl>
+      <p class="achado">Com o limite de rejeição zerado, a checagem reprova e o modelo não roda; o warehouse, que não depende da carteira, segue.</p>
+    </div>
+    <figure class="projeto-grafico">
     <svg class="grafico" viewBox="0 0 560 204" role="img" aria-label="Assets produzidos com o limite de rejeição zerado"><title>Assets produzidos com o limite de rejeição zerado</title><desc>Barras dos três assets na execução com a checagem reprovando: carteira e warehouse produzidos, modelo bloqueado.</desc><rect class="folha" x="0" y="0" width="560" height="204" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Carteira de cobrança</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">produzido</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Modelo de propensão</text><rect class="barra destaque" x="16" y="90" width="1.0" height="16"/><text class="valor" x="25.0" y="104.0" text-anchor="start">bloqueado pela checagem</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Warehouse do e-commerce</text><rect class="barra" x="16" y="142" width="408.0" height="16"/><text class="valor" x="432.0" y="156.0" text-anchor="start">produzido</text><text class="anotacao" x="16.0" y="194.0" text-anchor="start">na execução normal, os três; modelo com AUC 0,931</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">dbt_sem_aviso</th><td>passou</td></tr><tr><th scope="row">modelo_supera_a_regra</th><td>passou</td></tr><tr><th scope="row">rejeicao_dentro_do_limite</th><td>passou</td></tr><tr><th scope="row">modelo com limite zerado</th><td>não rodou</td></tr></tbody></table></div>
     </details>
   </figure>
-</article>
   </section>
+  <section class="faixa secao" aria-labelledby="titulo-metodo">
+    <h2 id="titulo-metodo">Como foi feito</h2>
+    <ol class="metodo"><li><h3>Checagem que segura o resto</h3><p>Se a qualidade da carteira passa do limite, o modelo não treina. O warehouse, que não depende dela, segue.</p></li><li><h3>Os pipelines são os de verdade</h3><p>O grafo chama os mesmos pacotes dos outros projetos, instalados por versão, e não uma cópia simplificada.</p></li><li><h3>Falha prevista</h3><p>Nova tentativa com espera, agenda diária e checagem de frescor ficam declaradas junto do asset.</p></li></ol>
+    <ul class="ferramentas" aria-label="Ferramentas"><li>Dagster</li><li>asset check</li><li>FreshnessPolicy</li><li>RetryPolicy</li><li>dbt</li></ul>
+  </section>
+  <section class="faixa secao" aria-labelledby="titulo-limites">
+    <h2 id="titulo-limites">Até onde vale</h2>
+    <ul class="limites"><li>Roda num processo só. Em produção, o executor seria em fila ou no Kubernetes, com PostgreSQL para a instância.</li><li>O painel não tem autenticação e por isso sobe apenas na máquina local.</li></ul>
+  </section>
+  <nav class="faixa vizinhos" aria-label="Outros projetos">
+    <a href="https://analytics-engineering-dbt.vercel.app"><span>Anterior</span> Analytics Engineering com dbt</a>
+    <a href="https://relatorio-gerencial-excel.vercel.app"><span>Próximo</span> Relatório Gerencial em Excel</a>
+  </nav>
 </main>
-<footer class="faixa rodape">
-  <p>Dados reais: ONS, Dados Abertos (CC BY); State of Data Brazil, Data Hackers e Bain &amp; Company (CC BY-NC-SA 4.0). Fontes tipográficas Atkinson Hyperlegible Next e IBM Plex Mono, licença SIL OFL 1.1.</p>
+<footer class="rodape">
+  <div class="faixa">
+    <p class="contato"><a href="https://www.linkedin.com/in/camila-pereira-raimundo">LinkedIn</a> <a href="https://github.com/CamilaRaimundo">GitHub</a></p>
+    
+    <p>Fontes tipográficas Atkinson Hyperlegible Next e IBM Plex Mono, licença SIL OFL 1.1.</p>
+  </div>
 </footer>
 </body>
 </html>

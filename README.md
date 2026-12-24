@@ -10,6 +10,8 @@ bloqueiam** o que vem depois, **frescor**, **retry** e **agenda diária**.
 
 > **Dados simulados**, os mesmos do MIS de Recuperação de Crédito, Analytics Engineering e Propensão a Pagamento.
 
+![Com o limite de rejeição zerado, a checagem reprova e o modelo não roda; o warehouse, que não depende da carteira, segue.](docs/resultado.png)
+
 ## Por que este projeto existe
 
 Pipeline que só roda na mão não é pipeline de produção. As vagas pedem

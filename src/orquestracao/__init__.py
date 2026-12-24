@@ -1,1 +1,1 @@
-"""P9: orquestração com Dagster."""
+"""Orquestração com Dagster."""

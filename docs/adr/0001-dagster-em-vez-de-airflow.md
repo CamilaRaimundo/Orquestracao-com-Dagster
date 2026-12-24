@@ -20,7 +20,7 @@ estuda, que é Windows.
 
 ## Decisão
 
-Dagster, com os assets do P1, P4 e P5, checagens bloqueantes, frescor com prazo às 8h,
+Dagster, com os assets do MIS de Recuperação de Crédito, Analytics Engineering e Propensão a Pagamento, checagens bloqueantes, frescor com prazo às 8h,
 retry com espera crescente e agenda diária em horário de Brasília.
 
 ## Consequências
