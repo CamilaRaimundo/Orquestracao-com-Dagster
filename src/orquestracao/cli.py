@@ -1,6 +1,6 @@
-"""Linha de comando do P9.
+"""Linha de comando da Orquestração com Dagster.
 
-    p9 medir   roda o grafo inteiro duas vezes (normal e com a checagem
+    python -m orquestracao medir   roda o grafo inteiro duas vezes (normal e com a checagem
                reprovando) e grava resultados/resultados.json
 
 Para o painel, a agenda e o sensor de frescor: `dagster dev -m orquestracao.definicoes`.
@@ -21,7 +21,7 @@ from shared.registro import configurar
 from shared.resultados import gravar_resultados
 
 app = typer.Typer(
-    help="P9: orquestração com Dagster. Dados simulados.",
+    help="Orquestração com Dagster. Dados simulados.",
     no_args_is_help=True,
     add_completion=False,
 )
@@ -42,7 +42,7 @@ def medir_grafo(
     """Execução normal e execução com limite zerado, em pasta temporária."""
     # O MLflow deixa o SQLite aberto até o fim do processo; no Windows isso
     # impede apagar a pasta, e o resultado já está calculado nessa hora.
-    with tempfile.TemporaryDirectory(prefix="p9-", ignore_cleanup_errors=True) as pasta:
+    with tempfile.TemporaryDirectory(prefix="orquestracao-", ignore_cleanup_errors=True) as pasta:
         dados = medir(Path(pasta), Volume(contratos=contratos, pedidos=pedidos))
 
     normal = dados["execucao_normal"]

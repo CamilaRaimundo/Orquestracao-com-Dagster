@@ -1,8 +1,8 @@
 """Assets do portfólio: o que é produzido, a partir de quê, e como se sabe
 que ficou bom.
 
-    carteira_cobranca (P1)  ->  modelo_propensao (P5)
-    warehouse_ecommerce (P4)
+    carteira_cobranca (MIS de Recuperação de Crédito)  ->  modelo_propensao (Propensão a Pagamento)
+    warehouse_ecommerce (Analytics Engineering)
 
 Cada asset grava o seu produto numa pasta (o recurso `Pastas`) e um
 `resumo.json` com as contagens. As checagens leem o resumo: separar quem
@@ -121,9 +121,9 @@ def ler_resumo(pasta: Path) -> dict[str, Any]:
 def carteira_cobranca(
     context: AssetExecutionContext, config: ConfigCarteira, pastas: Pastas
 ) -> MaterializeResult[None]:
-    """P1: base de cobrança em bronze, silver e gold, com rejeição por motivo."""
-    pasta = pastas.de("p1")
-    with execucao("p9", "carteira_cobranca"):
+    """MIS de Recuperação de Crédito: base de cobrança em bronze, silver e gold, com rejeição por motivo."""
+    pasta = pastas.de("credito")
+    with execucao("orquestracao", "carteira_cobranca"):
         base = gerar(
             ParametrosDaCarteira(contratos=config.contratos, meses=config.meses),
             Semente(config.semente),
@@ -152,7 +152,7 @@ def carteira_cobranca(
 @asset_check(asset=carteira_cobranca, blocking=True)
 def rejeicao_dentro_do_limite(pastas: Pastas, limites: Limites) -> AssetCheckResult:
     """Mais de 5% de rejeição quase sempre é origem que mudou. Bloqueia o modelo."""
-    resumo = ler_resumo(pastas.de("p1"))
+    resumo = ler_resumo(pastas.de("credito"))
     taxa = resumo["linhas_rejeitadas"] / max(resumo["linhas_lidas"], 1)
     return AssetCheckResult(
         passed=taxa <= limites.rejeicao_maxima,
@@ -168,12 +168,12 @@ def rejeicao_dentro_do_limite(pastas: Pastas, limites: Limites) -> AssetCheckRes
 def modelo_propensao(
     context: AssetExecutionContext, config: ConfigModelo, pastas: Pastas
 ) -> MaterializeResult[None]:
-    """P5: modelo treinado sobre a gold que o P1 acabou de gravar."""
-    gold_pasta = pastas.de("p1") / "gold"
+    """Propensão a Pagamento: modelo treinado sobre a gold que o MIS de Recuperação de Crédito acabou de gravar."""
+    gold_pasta = pastas.de("credito") / "gold"
     gold = {nome: pd.read_parquet(gold_pasta / f"{nome}.parquet") for nome in TABELAS_DA_GOLD_P5}
-    pasta = pastas.de("p5")
+    pasta = pastas.de("propensao")
     configuracao = Configuracao(semente=config.semente)
-    with execucao("p9", "modelo_propensao") as medicao:
+    with execucao("orquestracao", "modelo_propensao") as medicao:
         base = base_da_gold(gold, configuracao)
         medicao.contar("linhas_modelagem", len(base))
         resultado, cartao = treinar_sobre_base(
@@ -204,7 +204,7 @@ def modelo_propensao(
 @asset_check(asset=modelo_propensao, blocking=True)
 def modelo_supera_a_regra(pastas: Pastas) -> AssetCheckResult:
     """Modelo que não supera a regra da operação não vale a manutenção."""
-    resumo = ler_resumo(pastas.de("p5"))
+    resumo = ler_resumo(pastas.de("propensao"))
     return AssetCheckResult(
         passed=resumo["ic_baixo_da_diferenca_para_regra"] > 0,
         severity=AssetCheckSeverity.ERROR,
@@ -222,10 +222,10 @@ def modelo_supera_a_regra(pastas: Pastas) -> AssetCheckResult:
 def warehouse_ecommerce(
     context: AssetExecutionContext, config: ConfigWarehouse, pastas: Pastas
 ) -> MaterializeResult[None]:
-    """P4: warehouse dbt construído e testado sobre a base em escala."""
-    pasta = pastas.de("p4")
+    """Analytics Engineering: warehouse dbt construído e testado sobre a base em escala."""
+    pasta = pastas.de("warehouse")
     banco = pasta / "warehouse.duckdb"
-    with execucao("p9", "warehouse_ecommerce") as medicao:
+    with execucao("orquestracao", "warehouse_ecommerce") as medicao:
         gravar_raw(banco, tabelas_em_escala(config.pedidos, config.semente))
         resultado = rodar_dbt(["build", "--full-refresh"], banco)
         medicao.contar("nos_dbt", len(resultado.nos))
@@ -246,7 +246,7 @@ def warehouse_ecommerce(
 @asset_check(asset=warehouse_ecommerce)
 def dbt_sem_aviso(pastas: Pastas) -> AssetCheckResult:
     """Aviso do dbt não bloqueia, mas aparece: pagamento menor que o pedido."""
-    resumo = ler_resumo(pastas.de("p4"))
+    resumo = ler_resumo(pastas.de("warehouse"))
     return AssetCheckResult(
         passed=not resumo["avisos"],
         severity=AssetCheckSeverity.WARN,

@@ -2,4 +2,4 @@
 
 from orquestracao.cli import app
 
-app(prog_name="p9")
+app(prog_name="orquestracao")

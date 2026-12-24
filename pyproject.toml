@@ -1,6 +1,6 @@
-# P9: Orquestração do portfólio com Dagster.
+# Orquestração do portfólio com Dagster.
 #
-# Os pipelines do P1, P4 e P5 viram assets com dependência declarada,
+# Os pipelines do MIS de Recuperação de Crédito, Analytics Engineering e Propensão a Pagamento viram assets com dependência declarada,
 # checagem de qualidade, frescor e agenda. É o que as vagas chamam de
 # "orquestração" (Airflow, Dagster, Prefect): quem roda o quê, em que ordem,
 # o que fazer quando falha e como saber que o dado está velho.
@@ -8,7 +8,7 @@
 [project]
 name = "orquestracao-dagster"
 version = "1.0.0"
-description = "P9: orquestração dos pipelines do portfólio com Dagster"
+description = "Orquestração dos pipelines do portfólio com Dagster"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "shared",

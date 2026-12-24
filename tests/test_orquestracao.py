@@ -74,17 +74,17 @@ def test_checagens_passam_na_base_padrao(execucao):
     }
 
 
-def test_modelo_treinou_sobre_a_gold_do_p1(execucao):
+def test_modelo_treinou_sobre_a_gold_do_credito(execucao):
     _, pasta = execucao
-    assert (pasta / "p1" / "gold" / "fato_acionamento.parquet").exists()
-    resumo = ler_resumo(pasta / "p5")
+    assert (pasta / "credito" / "gold" / "fato_acionamento.parquet").exists()
+    resumo = ler_resumo(pasta / "propensao")
     assert resumo["modelo"]
     assert len(resumo["sha256"]) == 64
 
 
 def test_rejeicao_acima_do_limite_reprova(tmp_path):
-    (tmp_path / "p1").mkdir()
-    (tmp_path / "p1" / "resumo.json").write_text(
+    (tmp_path / "credito").mkdir()
+    (tmp_path / "credito" / "resumo.json").write_text(
         json.dumps({"linhas_lidas": 100, "linhas_rejeitadas": 30, "motivos": {}}),
         encoding="utf-8",
     )

@@ -86,8 +86,8 @@ def medir(pasta: Path, volume: Volume | None = None) -> dict[str, Any]:
     materializados_no_bloqueio = _materializados(bloqueio)
 
     return {
-        "projeto": "p9-orquestracao-dagster",
-        "dados": "simulados (bases do P1 e do P3)",
+        "projeto": "Orquestracao-com-Dagster",
+        "dados": "simulados (bases do MIS de Recuperação de Crédito e do SQL Analítico)",
         "volume": {"contratos": volume.contratos, "pedidos": volume.pedidos},
         "execucao_normal": {
             "sucesso": normal.success,
